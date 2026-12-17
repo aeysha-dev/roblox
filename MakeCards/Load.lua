@@ -1,1 +1,1 @@
-loadstring(game:HttpGet('placeholder'))()
+loadstring(game:HttpGet('https://raw.githubusercontent.com/aeysha-dev/roblox/refs/heads/main/MakeCards/Main.lua'))()
