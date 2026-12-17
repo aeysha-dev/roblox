@@ -81,7 +81,11 @@ local function printCard(name, cardType, stamp, art)
     task.wait(0.1)
     rollAttack(cardType, name, art)
     task.wait(0.1)
-    return finishCard(name, stamp, art)
+    card = finishCard(name, stamp, art)
+    task.wait(0.5)
+    loadCard()
+    
+    return card
 end
 
 local function deleteCard(id)
