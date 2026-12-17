@@ -72,7 +72,7 @@ local function loadCard()
     )
 end
 
-local function printCard(name, cardtype, stamp, art)
+local function printCard(name, cardType, stamp, art)
     printBlank(cardType)
     task.wait(0.1)
     checkName(name)
