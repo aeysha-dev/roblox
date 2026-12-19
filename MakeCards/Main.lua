@@ -152,9 +152,9 @@ local function autoDelete(card)
     end
 end
 
-local function printLoop(name, cardType, stamp, art)
+local function printLoop(cardType, normal, fullArt)
     while Loop == true do
-        print = printCard(name, cardType, stamp, art)
+        print = printCard(cardType, normal, fullArt)
         task.wait(0.1)
         autodelete(print)
         task.wait(0.1)
