@@ -153,6 +153,8 @@ local function autoDelete(card)
 end
 
 local function printLoop(cardType, normal, fullArt)
+    local Loop = true
+    
     while Loop == true do
         print = printCard(cardType, normal, fullArt)
         task.wait(0.1)
@@ -211,7 +213,6 @@ local likeList = {
 likeCards(likeList)
 
 
-local Loop = true
 
 local Pomni = {
     name = "Pomni",
