@@ -107,7 +107,7 @@ local function printCard(cardType, normal, fullArt)
     if blank.finish == "fullArt" or "fullArtEx" then
         name = fullArt.name
         art = fullArt.art
-        if blank.finish = "fullArtEx" then
+        if blank.finish == "fullArtEx" then
             stamp = fullArt.stampEx
         else 
             stamp = fullArt.stamp
@@ -115,7 +115,7 @@ local function printCard(cardType, normal, fullArt)
     else
         name = normal.name
         art = normal.art
-        if blank.finish = "ex" then
+        if blank.finish == "ex" then
             stamp = normal.stampEx
         else 
             stamp = normal.stamp
@@ -147,13 +147,13 @@ end
 
 -- by now it only deletes cards with no finish, but lately I'll do it more customizable and also check for rare attacks
 local function autoDelete(card)
-    if card.finish == nil
+    if card.finish == nil then
         deleteCard(card.id)
     end
 end
 
 local function printLoop(name, cardType, stamp, art)
-    while Loop = true do
+    while Loop == true do
         print = printCard(name, cardType, stamp, art)
         task.wait(0.1)
         autodelete(print)
@@ -168,7 +168,7 @@ end
 
 
 -- function to support small artists that I found :3 (None of them asked me to do this. I'm just trying to help the way I can)
-local function likeCards(cardlist) {
+local function likeCards(cardlist)
     local View = globalEvents.GalleryViewed
     local Like = globalFunctions.GalleryLike
     local Gallery = globalEvents.GalleryVisit
@@ -191,8 +191,7 @@ local function likeCards(cardlist) {
         )
         task.wait(0.1)
     end
-}
-
+end
 
 
 -- Testing, since it has no UI atm
