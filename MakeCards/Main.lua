@@ -104,22 +104,28 @@ local function printCard(cardType, normal, fullArt)
     blank = printBlank(cardType)
     task.wait(0.1)
 
-    if blank.finish == "fullArt" or "fullArtEx" then
-        name = fullArt.name
-        art = fullArt.art
-        if blank.finish == "fullArtEx" then
-            stamp = fullArt.stampEx
-        else 
-            stamp = fullArt.stamp
+    if blank.finish
+        if blank.finish == "fullArt" or "fullArtEx" then
+            name = fullArt.name
+            art = fullArt.art
+            if blank.finish == "fullArtEx" then
+                stamp = fullArt.stampEx
+            else 
+                stamp = fullArt.stamp
+            end
+        else
+            name = normal.name
+            art = normal.art
+            if blank.finish == "ex" then
+                stamp = normal.stampEx
+            else 
+                stamp = normal.stamp
+            end
         end
     else
         name = normal.name
         art = normal.art
-        if blank.finish == "ex" then
-            stamp = normal.stampEx
-        else 
-            stamp = normal.stamp
-        end
+        stamp = normal.stamp
     end
 
     checkName(name)
@@ -154,7 +160,7 @@ end
 
 local function printLoop(cardType, normal, fullArt)
     local Loop = true
-    
+
     while Loop == true do
         print = printCard(cardType, normal, fullArt)
         task.wait(0.1)
