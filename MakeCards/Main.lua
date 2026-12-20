@@ -3,6 +3,8 @@ local globalEvents = game:GetService("ReplicatedStorage")["shared/network@Global
 
 local function printBlank(cardType)
     local Event = globalFunctions.PrintBlankCard
+    local Thread = coroutine.running()
+    local Answered = false
 
     local connection
     connection = Event.OnClientEvent:Connect(
@@ -11,10 +13,11 @@ local function printBlank(cardType)
             connection:Disconnect()
 
             if type(arg3) ~= "table" or not arg3.ok then
-		        return
+                Answered = true
+		        task.spawn(Thread, nil)
 	        end
 
-            return arg3
+            task.spawn(Thread, arg3)
 
         end
     )
@@ -24,7 +27,18 @@ local function printBlank(cardType)
         cardType
     )
 
-    return connection
+    task.delay(
+        5,
+        function()
+            if not Answered then
+                connection:Disconnect()
+                task.spawn(Thread, nil)
+            end
+        end
+    )
+
+
+    return coroutine.yield()
 end
 
 local function checkName(name)
@@ -59,6 +73,8 @@ end
 
 local function finishCard(name, stamp, art)
     local Event = globalFunctions.FinishCard
+    local Thread = coroutine.running()
+    local Answered = false
 
     local connection
     connection = Event.OnClientEvent:Connect(
@@ -67,10 +83,11 @@ local function finishCard(name, stamp, art)
             connection:Disconnect()
 
             if type(arg3) ~= "table" or not arg3.ok or type(arg3.card) ~= "table" then
-		        return
+		        task.spawn(Thread, nil)
 	        end
 
-            return arg3.card
+            Answered = true
+            task.spawn(Thread, arg3.card) 
 
         end
     )
@@ -82,7 +99,17 @@ local function finishCard(name, stamp, art)
         art
     )
 
-    return connection
+    task.delay(
+        5,
+        function()
+            if not Answered then
+                connection:Disconnect()
+                task.spawn(Thread, nil)
+            end
+        end
+    )
+
+    return coroutine.yield()
 end
 
 local function loadCard()
