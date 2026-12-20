@@ -191,7 +191,7 @@ local function printLoop(cardType, normal, fullArt)
     while Loop == true do
         print = printCard(cardType, normal, fullArt)
         task.wait(0.1)
-        autodelete(print)
+        autoDelete(print)
         task.wait(0.1)
         if print.finish == "fullArt" or "fullArtEx" then
             Loop = false
