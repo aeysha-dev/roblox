@@ -104,7 +104,7 @@ local function printCard(cardType, normal, fullArt)
     blank = printBlank(cardType)
     task.wait(0.1)
 
-    if blank.finish
+    if blank.finish then
         if blank.finish == "fullArt" or "fullArtEx" then
             name = fullArt.name
             art = fullArt.art
