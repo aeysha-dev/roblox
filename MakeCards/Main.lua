@@ -14,7 +14,7 @@ local function printBlank(cardType)
 		        return
 	        end
 
-            return arg3.card
+            return arg3
 
         end
     )
