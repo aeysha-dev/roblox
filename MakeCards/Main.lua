@@ -1,8 +1,13 @@
-local globalFunctions = game:GetService("ReplicatedStorage")["shared/network@GlobalFunctions"]
-local globalEvents = game:GetService("ReplicatedStorage")["shared/network@GlobalEvents"]
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GlobalFunctions = ReplicatedStorage["shared/network@GlobalFunctions"]
+local GlobalEvents = ReplicatedStorage["shared/network@GlobalEvents"]
+
+local HttpService = game:GetService("HttpService")
+
+-- Card creation
 
 local function printBlank(cardType)
-    local Event = globalFunctions.PrintBlankCard
+    local Event = GlobalFunctions.PrintBlankCard
     local Thread = coroutine.running()
     local Answered = false
 
@@ -42,7 +47,7 @@ local function printBlank(cardType)
 end
 
 local function checkName(name)
-    local Event = globalFunctions.CheckCardName
+    local Event = GlobalFunctions.CheckCardName
     Event:FireServer(
         0,
         name
@@ -50,7 +55,7 @@ local function checkName(name)
 end
 
 local function saveCard(name, stamp, art)
-    local Event = globalEvents.SaveCardProgress
+    local Event = GlobalEvents.SaveCardProgress
     Event:FireServer(
         "roll",
         name,
@@ -61,7 +66,7 @@ end
 
 -- Must be called after saving, because the card cannot be changed after the attack selection
 local function rollAttack(cardType, name, art)
-    local Event = globalFunctions.RollCardAttack
+    local Event = GlobalFunctions.RollCardAttack
     Event:FireServer(
         0,
         cardType,
@@ -72,7 +77,7 @@ local function rollAttack(cardType, name, art)
 end
 
 local function finishCard(name, stamp, art)
-    local Event = globalFunctions.FinishCard
+    local Event = GlobalFunctions.FinishCard
     local Thread = coroutine.running()
     local Answered = false
 
@@ -113,7 +118,7 @@ local function finishCard(name, stamp, art)
 end
 
 local function loadCard()
-    local Event = globalFunctions.LoadCarriedCard
+    local Event = GlobalFunctions.LoadCarriedCard
     Event:FireServer(
         0
     )
@@ -132,7 +137,7 @@ local function printCard(cardType, normal, fullArt)
     task.wait(0.1)
 
     if blank.finish then
-        if blank.finish == "fullArt" or "fullArtEx" then
+        if blank.finish == "fullArt" or blank.finish == "fullArtEx" then
             name = fullArt.name
             art = fullArt.art
             if blank.finish == "fullArtEx" then
@@ -169,7 +174,7 @@ local function printCard(cardType, normal, fullArt)
 end
 
 local function deleteCard(id)
-    local Event = globalFunctions.DeleteCards
+    local Event = GlobalFunctions.DeleteCards
     Event:FireServer(
         0,
         {
@@ -178,9 +183,15 @@ local function deleteCard(id)
     )
 end
 
--- by now it only deletes cards with no finish, but lately I'll do it more customizable and also check for rare attacks
+local undesiredFinishes = {
+    nil,
+    "reverseHolo",
+    "holo"
+}
+
+-- by now it only deletes no ex or full art cards, but lately I'll do it more customizable and also check for rare attacks
 local function autoDelete(card)
-    if card.finish == nil then
+    if table.find(undesiredFinishes, card.finish) then
         deleteCard(card.id)
     end
 end
@@ -193,20 +204,17 @@ local function printLoop(cardType, normal, fullArt)
         task.wait(0.1)
         autoDelete(print)
         task.wait(0.1)
-        if print.finish == "fullArt" or "fullArtEx" then
+        if print.finish == "fullArt" or print.finish == "fullArtEx" then
             Loop = false
         end
     end
 end
 
-
-
-
 -- function to support small artists that I found :3 (None of them asked me to do this. I'm just trying to help the way I can)
 local function likeCards(cardlist)
-    local View = globalEvents.GalleryViewed
-    local Like = globalFunctions.GalleryLike
-    local Gallery = globalEvents.GalleryVisit
+    local View = GlobalEvents.GalleryViewed
+    local Like = GlobalFunctions.GalleryLike
+    local Gallery = GlobalEvents.GalleryVisit
 
     Gallery:FireServer(
         true
@@ -229,14 +237,17 @@ local function likeCards(cardlist)
 end
 
 
+-- Trading 
+-- not implemented yet
+
 -- Testing, since it has no UI atm
 
+--[[
 local likeList = {
     "5650858815_19", -- IDK
     "5650858815_13", -- IDK
     "3401172783_10", -- IDK
     "297849700_11", -- Laufe, by PattesKoftes
-    "11254763280_59", -- Garou, by Hades
     "11254763280_29", -- Pomni, by Hades
     "11254763280_50", -- Power, by Hades
     "11254763280_49", -- Aura Farmer, by Hades
@@ -244,7 +255,7 @@ local likeList = {
 }
 
 likeCards(likeList)
-
+]]
 
 
 local Pomni = {
@@ -262,4 +273,3 @@ local EvilPomni = {
 }
 
 printLoop("Fire", Pomni, EvilPomni)
-
