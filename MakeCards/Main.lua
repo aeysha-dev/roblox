@@ -15,10 +15,10 @@ local function printBlank(cardType)
     connection = Event.OnClientEvent:Connect(
         function(arg1, arg2, arg3)
 
+            Answered = true
             connection:Disconnect()
 
             if type(arg3) ~= "table" or not arg3.ok then
-                Answered = true
 		        task.spawn(Thread, nil)
 	        end
 
@@ -85,13 +85,13 @@ local function finishCard(name, stamp, art)
     connection = Event.OnClientEvent:Connect(
         function(arg1, arg2, arg3)
 
+            Answered = true
             connection:Disconnect()
 
             if type(arg3) ~= "table" or not arg3.ok or type(arg3.card) ~= "table" then
 		        task.spawn(Thread, nil)
 	        end
-
-            Answered = true
+            
             task.spawn(Thread, arg3.card) 
 
         end
@@ -167,6 +167,7 @@ local function printCard(cardType, normal, fullArt)
     rollAttack(cardType, name, art)
     task.wait(0.1)
     card = finishCard(name, stamp, art)
+    print(HttpService:JSONEncode(card))
     task.wait(0.5)
     loadCard()
 
@@ -175,6 +176,9 @@ end
 
 local function deleteCard(id)
     local Event = GlobalFunctions.DeleteCards
+
+    print("deleting: " .. id)
+
     Event:FireServer(
         0,
         {
@@ -239,6 +243,31 @@ end
 
 -- Trading 
 -- not implemented yet
+
+
+-- Boosters
+local function fastBuy(series, quantity)
+    local buy = game:GetService("ReplicatedStorage")["shared/network@GlobalFunctions"].OpenCommunityBooster
+    local x10 = quantity // 10
+    local x1 = quantity %  10
+
+    for i = 1, x10 do
+        buy:FireServer(
+            i,
+            series,
+            10,
+            "buy"
+        )
+    end
+    for i = 1, x1 do
+        buy:FireServer(
+            i,
+            series,
+            1,
+            "buy"
+        )
+    end
+end
 
 -- Testing, since it has no UI atm
 
